@@ -152,6 +152,8 @@ const posterUrl = (path, size) => {
     return "https://image.tmdb.org/t/p/" + size + path;
 }
 
+const liked = JSON.parse(localStorage.getItem("liked") || "[]");
+
 function renderCards(list) {
     const board = document.querySelector(".board");
     board.innerHTML = "";
@@ -161,7 +163,7 @@ function renderCards(list) {
         if (m.rating >= 8) {
             card.classList.add("hot");
         }
-        if(m.poster === null) {
+        if (m.poster === null) {
             card.classList.add("no-poster");
             card.innerHTML = `
             <div class="poster-fallback">${m.title[0]}</div>
@@ -175,26 +177,37 @@ function renderCards(list) {
  <span class="badge">${m.rating}</span>
  <div class="info">
  <h3>${m.title}</h3>
- <p class="year">${m.year}</p>
- <button class="like" type="button">♥</button>
- </div>`;
+ <p class="year">${m.year}</p>`;
         // card.dataset.id = m.id;
         // card.onclick = () => {
         //     alert(m.overview);
         // }
+        if (liked.includes(m.title)) {
+            card.innerHTML += `
+ <button class="like liked" type="button">♥</button>
+             `;
+        } else {
+            card.innerHTML += `
+ <button class="like" type="button">♥</button>
+             `;
+        }
+
         card.setAttribute("data-type", m.type);
         card.setAttribute("data-title", m.title);
-        if(m.type === "boxoffice") {
+        
+        if (m.type === "boxoffice") {
             card.innerHTML += `
-            <span class="rank">${m.rank}</span>
+ <span class="rank">${m.rank}</span>
             `
         }
-        
+        card.innerHTML += `</div>`
+        console.log(card.innerHTML);
+
         board.appendChild(card);
     }
-    document.getElementById("count").textContent = list.length + "편";
+    document.getElementById("likeCount").textContent = liked.length;
     // updateLikeCount();
-    if(list.length === 0) {
+    if (list.length === 0) {
         board.classList.add("is-empty");
     }
     else {
@@ -202,17 +215,11 @@ function renderCards(list) {
     }
 }
 
-// 찜한 제목 배열을 브라우저에 저장하고 불러오기(교재에 없는 문법: localStorage, JSON)
-const liked = JSON.parse(localStorage.getItem("liked") || "[]");
-function saveLiked() {
-    localStorage.setItem("liked", JSON.stringify(liked));
-}
-
 const getView = () => {
     const keyword = document.getElementById("q").value.trim().toLowerCase();
     let found = movies.filter(m => m.title.toLowerCase().includes(keyword));
     const filterword = document.querySelector('input[name="type"]:checked').value;
-    if(filterword !== "all") {
+    if (filterword !== "all") {
         found = found.filter(m => m.type.match(filterword));
     }
     const key = document.getElementById("sort").value;
@@ -235,4 +242,31 @@ document.getElementById("sort").addEventListener("change", (e) => {
 
 document.getElementById("typeFilter").addEventListener("change", (e) => {
     refresh();
+});
+
+// 찜한 제목 배열을 브라우저에 저장하고 불러오기(교재에 없는 문법: localStorage, JSON)
+
+function saveLiked() {
+    localStorage.setItem("liked", JSON.stringify(liked));
+}
+
+document.querySelector(".board").addEventListener("click", (e) => {
+    const card = e.target.closest(".card");
+    if (card === null) {
+        return;
+    }
+    title = card.getAttribute("data-title");
+    const tmpLike = e.target.closest(".like");
+    console.log(e.target.closest(".like"));
+    if (e.target.closest(".like") !== null) {
+        const i = liked.indexOf(title);
+        if (i === -1) {
+            liked.push(title);
+        } else {
+            liked.splice(i, 1)
+        }
+        saveLiked();
+        refresh();
+        return;
+    }
 });
