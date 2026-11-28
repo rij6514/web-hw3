@@ -1,69 +1,6 @@
 // data.js : 내 영화 5편 데이터 / 홍길동(학번) / 10주차
 // 영화 한 편 = 객체 하나. 키 5개 : title, year, date, rating, poster
 
-const moviesA = [
-    {
-        title: "스파이더맨: 노 웨이 홈",
-        year: 2021,
-        rating: 7.9,
-        audiences: 0
-    },
-    {
-        title: "스파이더맨: 브랜드 뉴 데이",
-        year: 2026,
-        rating: 8.5,
-        audiences: 0
-    },
-    {
-        title: "스파이더맨: 홈커밍",
-        year: 2017,
-        rating: 7.3,
-        audiences: 0
-    },
-    {
-        title: "어메이징 스파이더맨 2",
-        year: 2014,
-        rating: 6.6,
-        audiences: 0
-    },
-    {
-        title: "스파이더맨: 파 프롬 홈",
-        year: 2019,
-        rating: 7.3,
-        audiences: 0
-    },
-    {
-        title: "암살자(들)",
-        year: 2026,
-        rating: 7.5,
-        audiences: 3416350
-    },
-    {
-        title: "극장판 치이카와: 인어 섬의 비밀",
-        year: 2026,
-        rating: 7.6,
-        audiences: 2393383
-    },
-    {
-        title: "하트 오브 비스트",
-        year: 2026,
-        rating: 7.3,
-        audiences: 2393383
-    },
-    {
-        title: "수능, 출제의 비밀",
-        year: 2026,
-        rating: 7.0,
-        audiences: 39511
-    },
-    {
-        title: "타짜: 벨제붑의 노래",
-        year: 2026,
-        rating: 7.3,
-        audiences: 2035989
-    }
-];
-
 const movies = [
     {
         title: "스파이더맨: 노 웨이 홈",

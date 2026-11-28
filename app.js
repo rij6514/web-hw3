@@ -18,7 +18,7 @@ const bestA = (list) => {
     }
     // console.log("A2 최고 평점: " + list[maxA].title + " " + list[maxA].rating);   
 }
-bestA(moviesA);
+// bestA(moviesA);
 
 const filterByRatingA = (list, min) => {
     return list.filter(m => m.rating >= min);
@@ -50,7 +50,7 @@ const sortByYearA = (list) => {
     }
     // console.log("A4 2020년대 " + decadelist[2020] + "편, 2010년대 " + decadelist[2010] + "편, 2000년대 " + decadelist[2000] + "편, 그 이전 " + decadelist[1900] + "편");
 }
-sortByYearA(moviesA);
+// sortByYearA(moviesA);
 
 const filterByAdA = (list) => {
     let bigA = "";
@@ -121,9 +121,9 @@ const yearsSince = (dateStr) => {
 
 const bestMovie = best(movies);
 
-document.getElementById("out").textContent = "전체 " + movies.length + "편, 평균 평점 " + average(movies).toFixed(1) + "점\n" +
-    "최고 평점 " + bestMovie.title + "(" + bestMovie.rating + ", 개봉한 지 " + yearsSince(bestMovie.date) + "),\n" +
-    "관객 1위 " + sortBy(movies, "audiences", true)[0].title + "(누적" + formatNumber(sortBy(movies, "audiences", true)[0].audiences) + "명)";
+// document.getElementById("out").textContent = "전체 " + movies.length + "편, 평균 평점 " + average(movies).toFixed(1) + "점\n" +
+//     "최고 평점 " + bestMovie.title + "(" + bestMovie.rating + ", 개봉한 지 " + yearsSince(bestMovie.date) + "),\n" +
+//     "관객 1위 " + sortBy(movies, "audiences", true)[0].title + "(누적" + formatNumber(sortBy(movies, "audiences", true)[0].audiences) + "명)";
 
 // ===== Part C =====
 
@@ -146,6 +146,62 @@ const averageBy = (list, key) => {
 // console.log("C3", );
 // console.table(sortBy(getList(TMDB), "vote_average", true).slice(0,5), ["title", "release_date", "vote_average"]);
 // console.log("C4 'hunger' 검색:", search(getList(TMDB), "hunger").length + "편")
+
+//포스터 경로, 크기 ⇒ TMDB 이미지 주소(문자열)
+const posterUrl = (path, size) => {
+    return "https://image.tmdb.org/t/p/" + size + path;
+}
+
+function renderCards(list) {
+    const board = document.querySelector(".board");
+    board.innerHTML = "";
+    for (const m of list) {
+        const card = document.createElement("article");
+        card.className = "card";
+        if (m.rating >= 8) {
+            card.classList.add("hot");
+        }
+        if(m.poster === null) {
+            card.classList.add("no-poster");
+            card.innerHTML = `
+            <div class="poster-fallback">${m.title[0]}</div>
+            `
+        } else {
+            card.innerHTML = `
+            <img class="poster" src="${posterUrl(m.poster, "w342")}" alt="${m.title} 포스터">
+            `
+        }
+        card.innerHTML += `
+ <span class="badge">${m.rating}</span>
+ <div class="info">
+ <h3>${m.title}</h3>
+ <p class="year">${m.year}</p>
+ <button class="like" type="button">♥</button>
+ </div>`;
+        // card.dataset.id = m.id;
+        // card.onclick = () => {
+        //     alert(m.overview);
+        // }
+        card.setAttribute("data-type", m.type);
+        card.setAttribute("data-title", m.title);
+        if(m.type === "boxoffice") {
+            card.innerHTML += `
+            <span class="rank">${m.rank}</span>
+            `
+        }
+        
+        board.appendChild(card);
+    }
+    document.getElementById("count").textContent = list.length + "편";
+    // updateLikeCount();
+    if(list.length === 0) {
+        board.classList.add("is-empty");
+    }
+    else {
+        board.classList.remove("is-empty");
+    }
+}
+renderCards(movies);
 
 // 찜한 제목 배열을 브라우저에 저장하고 불러오기(교재에 없는 문법: localStorage, JSON)
 const liked = JSON.parse(localStorage.getItem("liked") || "[]");
