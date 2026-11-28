@@ -201,10 +201,38 @@ function renderCards(list) {
         board.classList.remove("is-empty");
     }
 }
-renderCards(movies);
 
 // 찜한 제목 배열을 브라우저에 저장하고 불러오기(교재에 없는 문법: localStorage, JSON)
 const liked = JSON.parse(localStorage.getItem("liked") || "[]");
 function saveLiked() {
     localStorage.setItem("liked", JSON.stringify(liked));
 }
+
+const getView = () => {
+    const keyword = document.getElementById("q").value.trim().toLowerCase();
+    let found = movies.filter(m => m.title.toLowerCase().includes(keyword));
+    const filterword = document.querySelector('input[name="type"]:checked').value;
+    if(filterword !== "all") {
+        found = found.filter(m => m.type.match(filterword));
+    }
+    const key = document.getElementById("sort").value;
+    return sortBy(found, key, key !== "title");
+}
+
+const refresh = () => {
+    renderCards(getView());
+}
+
+refresh();
+
+document.getElementById("q").addEventListener("input", (e) => {
+    refresh();
+});
+
+document.getElementById("sort").addEventListener("change", (e) => {
+    refresh();
+});
+
+document.getElementById("typeFilter").addEventListener("change", (e) => {
+    refresh();
+});
