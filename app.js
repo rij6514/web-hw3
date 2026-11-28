@@ -2,76 +2,76 @@
 
 const averageA = (list) => {
     let sum = 0;
-    for(const m of list) {
+    for (const m of list) {
         sum += m.rating;
     }
     return sum / list.length;
 }
-console.log("A1 평균 평점: " + averageA(moviesA))
+// console.log("A1 평균 평점: " + averageA(moviesA))
 
 const bestA = (list) => {
     let maxA = 0;
-    for(let i = 0; i < list.length; i++) {
-        if(list[maxA] < list[i].average) {
+    for (let i = 0; i < list.length; i++) {
+        if (list[maxA] < list[i].average) {
             maxA = i;
         }
     }
-    console.log("A2 최고 평점: " + list[maxA].title + " " + list[maxA].rating);   
+    // console.log("A2 최고 평점: " + list[maxA].title + " " + list[maxA].rating);   
 }
 bestA(moviesA);
 
 const filterByRatingA = (list, min) => {
-        return list.filter(m => m.rating >= min);
+    return list.filter(m => m.rating >= min);
 }
-console.log("A3 8점 이상: " + filterByRatingA(moviesA, 8).length + "편");
+// console.log("A3 8점 이상: " + filterByRatingA(moviesA, 8).length + "편");
 
 const sortByYearA = (list) => {
-    let decadelist ={
-        "2020" : 0,
-        "2010" : 0,
-        "2000" : 0,
-        "1900" : 0
+    let decadelist = {
+        "2020": 0,
+        "2010": 0,
+        "2000": 0,
+        "1900": 0
     };
     for (let i = 0; i < list.length; i++) {
         const decade = list[i].year - (list[i].year % 10);
         switch (decade) {
-            case 2020 :
+            case 2020:
                 decadelist[2020]++;
                 break;
-            case 2010 :
+            case 2010:
                 decadelist[2010]++;
                 break;
-            case 2000 :
+            case 2000:
                 decadelist[2000]++;
                 break;
             default:
                 decadelist[1900]++;
         }
     }
-    console.log("A4 2020년대 " + decadelist[2020] + "편, 2010년대 " + decadelist[2010] + "편, 2000년대 " + decadelist[2000] + "편, 그 이전 " + decadelist[1900] + "편");
+    // console.log("A4 2020년대 " + decadelist[2020] + "편, 2010년대 " + decadelist[2010] + "편, 2000년대 " + decadelist[2000] + "편, 그 이전 " + decadelist[1900] + "편");
 }
 sortByYearA(moviesA);
 
 const filterByAdA = (list) => {
     let bigA = "";
-    for(const m of list) {
-        if(m.audiences >= 1000000) {
+    for (const m of list) {
+        if (m.audiences >= 1000000) {
             bigA = bigA + m.title + " ";
         }
     }
-    if(bigA === "") {
+    if (bigA === "") {
         bigA = "없음";
     }
     return bigA;
 }
-console.log("A5 관객 100만 이상: " + filterByAdA(moviesA));
+// console.log("A5 관객 100만 이상: " + filterByAdA(moviesA));
 
 // ===== Part B =====
 
 //영화 배열 ⇒ 평균 평점(숫자)
 const average = (list) => {
     let sum = 0;
-    for(const m of list) {
+    for (const m of list) {
         sum += m.rating;
     }
     return sum / list.length;
@@ -80,8 +80,8 @@ const average = (list) => {
 //영화 배열 ⇒ 평점이 가장 높은 영화 객체
 const best = (list) => {
     let max = 0;
-    for(let i = 0; i < list.length; i++) {
-        if(list[max] < list[i].average) {
+    for (let i = 0; i < list.length; i++) {
+        if (list[max] < list[i].average) {
             max = i;
         }
     }
@@ -90,7 +90,7 @@ const best = (list) => {
 
 //영화 배열, 최소 평점 ⇒ 그 이상인 영화만 담은 새 배열
 const filterByRating = (list, min) => {
-        return list.filter(m => m.rating >= min);
+    return list.filter(m => m.rating >= min);
 }
 
 // sortBy : 영화 배열, 키 이름, 내림차순 여부 ⇒ 정렬한 새 배열(원본은 그대로)
@@ -135,14 +135,20 @@ const getList = (data) => {
 // 배열 , 키 이름 => 그 키 값의 평균(숫자)
 const averageBy = (list, key) => {
     let sum = 0;
-    for(const m of list) {
+    for (const m of list) {
         sum += m[key];
     }
     return sum / list.length;
 }
 
-console.log("C1", "page", TMDB.page, "total_pages", TMDB.total_pages, "total_results", TMDB.total_results, "이번 응답", getList(TMDB).length + "편");
-console.log("C2 상영작 평균 평점:", averageBy(getList(TMDB), "vote_average").toFixed(1));
-console.log("C3", );
-console.table(sortBy(getList(TMDB), "vote_average", true).slice(0,5), ["title", "release_date", "vote_average"]);
-console.log("C4 'hunger' 검색:", search(getList(TMDB), "hunger").length + "편")
+// console.log("C1", "page", TMDB.page, "total_pages", TMDB.total_pages, "total_results", TMDB.total_results, "이번 응답", getList(TMDB).length + "편");
+// console.log("C2 상영작 평균 평점:", averageBy(getList(TMDB), "vote_average").toFixed(1));
+// console.log("C3", );
+// console.table(sortBy(getList(TMDB), "vote_average", true).slice(0,5), ["title", "release_date", "vote_average"]);
+// console.log("C4 'hunger' 검색:", search(getList(TMDB), "hunger").length + "편")
+
+// 찜한 제목 배열을 브라우저에 저장하고 불러오기(교재에 없는 문법: localStorage, JSON)
+const liked = JSON.parse(localStorage.getItem("liked") || "[]");
+function saveLiked() {
+    localStorage.setItem("liked", JSON.stringify(liked));
+}
