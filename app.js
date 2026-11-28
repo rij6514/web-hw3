@@ -194,14 +194,13 @@ function renderCards(list) {
 
         card.setAttribute("data-type", m.type);
         card.setAttribute("data-title", m.title);
-        
+
         if (m.type === "boxoffice") {
             card.innerHTML += `
  <span class="rank">${m.rank}</span>
             `
         }
         card.innerHTML += `</div>`
-        console.log(card.innerHTML);
 
         board.appendChild(card);
     }
@@ -256,8 +255,6 @@ document.querySelector(".board").addEventListener("click", (e) => {
         return;
     }
     title = card.getAttribute("data-title");
-    const tmpLike = e.target.closest(".like");
-    console.log(e.target.closest(".like"));
     if (e.target.closest(".like") !== null) {
         const i = liked.indexOf(title);
         if (i === -1) {
@@ -269,4 +266,23 @@ document.querySelector(".board").addEventListener("click", (e) => {
         refresh();
         return;
     }
+    openDetail(title);
+    document.getElementById("detail").showModal();
 });
+
+document.getElementById("closeDetail").addEventListener("click", (e) => {
+    document.getElementById("detail").close();
+})
+
+function openDetail(title) {
+    const movie = movies.find(m => m.title === title);
+    if (movie === null) {
+        return;
+    }
+    document.getElementById("detailBody").innerHTML = `
+    <img class="poster" src="${posterUrl(movie.poster, "w500")}" alt="${movie.title} 포스터">
+    <h2>${movie.title}</h2>
+    <p>개봉년도: ${movie.year}</p>
+    <p>평점: ${movie.rating}</p>
+    <p>줄거리: ${movie.overview}</p>`;
+}
